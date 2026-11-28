@@ -117,6 +117,8 @@ class SongzRegisterVideo
                 foreach (RegistryKey hive in hives)
                     using (RegistryKey cap = hive.CreateSubKey("SOFTWARE\\Songz\\Capabilities"))
                     {
+                        cap.SetValue("ApplicationName", "Songz");
+                        cap.SetValue("ApplicationIcon", "\"" + exe + "\"");
                         using (RegistryKey fa = cap.CreateSubKey("FileAssociations"))
                             foreach (string e in EXT) fa.SetValue(e, ProgId);
                         using (RegistryKey ma = cap.CreateSubKey("MIMEAssociations"))

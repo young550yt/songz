@@ -36,6 +36,24 @@
 
 Logs: `songz_launcher.log`, `songz_register.log`, `songz_register_video.log`.
 
+## App icon
+
+- `songz.ico` — 16/24/32/48/64/128/256 px icon built from the music + video
+  artwork. It is embedded in `SongzPlayer.exe` (`csc /win32icon:songz.ico`), so
+  Windows shows it for the exe, for every associated audio/video file, in
+  "Open with", in the taskbar and in Settings → Default apps.
+- `icon-192.png` / `icon-512.png` — the same artwork for the browser manifest
+  and the phone home-screen shortcut.
+
+Rebuild the exe after editing `SongzPlayer.cs`:
+
+```
+csc /nologo /target:winexe /optimize+ /r:System.dll /win32icon:songz.ico /out:SongzPlayer.exe SongzPlayer.cs
+```
+
+If Explorer still draws the old generic icon, restart Explorer or the PC — it
+caches file-type icons.
+
 ## Final step (one click, done by you)
 
 Windows 11 does not let a program silently change default apps — the

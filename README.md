@@ -17,6 +17,8 @@ your disk, with a phone-friendly web UI (same Wi-Fi = play from your phone).
 | `App/sw.js`, `App/manifest.webmanifest` | PWA bits (installable, offline) |
 | `App/SongzPlayer.cs` | Windows launcher used for file associations (audio + video) |
 | `App/SongzRegister.cs`, `App/SongzRegisterVideo.cs` | One-time association registration |
+| `App/songz.ico` | App icon, 16-256 px (embedded in `SongzPlayer.exe`) |
+| `App/icon-192.png`, `App/icon-512.png` | Same artwork for the PWA / phone shortcut |
 | `App/SONGZ-DEFAULT-PLAYER.md` | How the default-player setup works |
 | `Bible/` | Offline Bible reader sub-app (`Bible.bat`, `bible_server.py`) |
 | `Bible/make_bible_data.py` | Rebuilds `bible_data.js` from source text |
@@ -60,7 +62,7 @@ The launcher and registrar are plain C# built with the .NET Framework compiler
 that ships with Windows:
 
 ```bat
-csc /target:exe /out:SongzPlayer.exe SongzPlayer.cs
+csc /target:winexe /optimize+ /r:System.dll /win32icon:songz.ico /out:SongzPlayer.exe SongzPlayer.cs
 csc /target:exe /out:SongzRegisterVideo.exe SongzRegisterVideo.cs
 ```
 
@@ -72,3 +74,7 @@ everywhere; some MKV/HEVC files may not.
 - **No songs or videos included** — media files are intentionally not in this
   repo. Only the app code and its metadata/config ship here.
 - Python 3.12+ (any modern 3.x works). Standard library only.
+- The icon is `App/songz.ico`, compiled into the launcher with `/win32icon`,
+  so Windows shows it for the exe, for every associated media file and in
+  Settings → Default apps. If Explorer keeps drawing the old generic icon,
+  restart Explorer (it caches file-type icons).

@@ -74,6 +74,7 @@ class SongzRegister
             using (RegistryKey cap = Registry.LocalMachine.CreateSubKey("SOFTWARE\\Songz\\Capabilities"))
             {
                 cap.SetValue("ApplicationName", "Songz");
+                cap.SetValue("ApplicationIcon", "\"" + exe + "\"");
                 cap.SetValue("ApplicationDescription", "Local music player for the Songz library");
                 using (RegistryKey fa = cap.CreateSubKey("FileAssociations"))
                     foreach (string e in EXT) fa.SetValue(e, ProgId);
