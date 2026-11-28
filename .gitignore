@@ -1,0 +1,11 @@
+__pycache__/
+*.bak
+*.bak-*
+*.log
+*.exe
+state.json
+plays.json
+edits.json
+extra_dirs.txt
+video_dirs.txt
+edit_covers/
